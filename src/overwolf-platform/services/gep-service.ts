@@ -93,8 +93,24 @@ export class GEPService extends GEPServiceBase {
     return promise;
   }
 
-  private errorListener = (error: GEPErrorPayload) =>
+  private errorListener = (error: GEPErrorPayload) => {
     this.onErrorListener(error);
+
+    // The GEP channel can silently disconnect mid-session (e.g. the game's
+    // anti-cheat/overlay hook re-initializing). Overwolf's own logging
+    // never recovers on its own here, causing hours of a session to go
+    // unlogged after just one early error, so we re-request the features
+    // to re-establish the channel.
+    if (
+      error.reason?.toLowerCase().includes('channel disconnected') &&
+      this.enabledFeatures.requested.length
+    ) {
+      console.log('GEP channel disconnected, attempting to reconnect...');
+      this.setRequiredFeatures(this.enabledFeatures.requested, 30).catch(
+        (e) => console.error(`Failed to reconnect GEP channel: ${e}`),
+      );
+    }
+  };
 
   private eventsListener = (events: GameEventPayload) =>
     this.onGameEventListener(events);

@@ -5,7 +5,7 @@ interface GameData {
 
 const data: { [id: number]: GameData } = {
   765: {
-    interestedInFeatures: ['game_info', 'addons', 'location', 'player_info'],
+    interestedInFeatures: ['game_info', 'addons', 'location', 'player_info', 'match_info', 'raid', 'encounter'],
     description: 'WOW data',
   },
   5426: {
@@ -188,12 +188,14 @@ const data: { [id: number]: GameData } = {
       'defuser',
       'me',
       'damage',
+      'general_info',
     ],
     description: 'R6 data',
   },
   10906: {
     interestedInFeatures: [
       'kill',
+      'kill_feed',
       'revived',
       'death',
       'killer',
@@ -296,7 +298,8 @@ const data: { [id: number]: GameData } = {
       'kill',
       'death',
       'gep_internal',
-      'location'
+      'location',
+      'counters'
     ],
     description: 'Valorant data',
   },
@@ -308,7 +311,8 @@ const data: { [id: number]: GameData } = {
       'kill',
       'death',
       'gep_internal',
-      'location'
+      'location',
+      'counters'
     ],
     description: 'Valorant PBE data',
   },
@@ -774,7 +778,11 @@ const data: { [id: number]: GameData } = {
       'carousel',
       'augments',
       'game_info',
-      'match_stats'
+      'match_stats',
+      'lcu_info',
+      'game_flow',
+      'lobby_info',
+      'end_game'
     ],
     description: 'TFT PBE New Game ID',
   },
@@ -797,9 +805,32 @@ const data: { [id: number]: GameData } = {
       'carousel',
       'augments',
       'game_info',
-      'match_stats'
+      'match_stats',
+      'lcu_info',
+      'game_flow',
+      'lobby_info',
+      'end_game'
     ],
     description: 'TFT UE5',
+  },
+  28196: {
+    interestedInFeatures: [
+      'match_info',
+      'location'
+    ],
+    description: 'Wardogs',
+  },
+  28260: {
+    interestedInFeatures: [
+      'match_info',
+      'game_info',
+      'location'
+    ],
+    description: 'AION 2',
+  },
+  28268: {
+    interestedInFeatures: ['game_info', 'addons', 'location', 'player_info', 'match_info', 'raid', 'encounter'],
+    description: 'WOW Forever data',
   }
 };
   export default data;
